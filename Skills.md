@@ -101,15 +101,22 @@ A line of its own, `delay 20`, pauses the rest of the skill for 20 ticks.
 
 | Targeter | Target |
 |---|---|
-| `@self` | The caster (default) |
+| `@self`, `@Caster`, `@Mob` | The caster (default) |
 | `@trigger`, `@target` | The entity that caused the trigger (falls back to the caster) |
 | `@Forward{f=1.5;uel=true;yoffset=-1;rotate=-22}` | A point in front of the caster. `f` distance, `uel` start at eye height, `yoffset` vertical shift, `rotate` degrees sideways (positive = right) |
 | `@SelfLocation{x=0;y=-1;z=0}` | The caster's position, optionally shifted |
 | `@ObstructingBlock` | The block the caster is looking at (up to 2.5 blocks) |
-| `@EntitiesNearOrigin{r=4;Conditions=[ - isPlayer{} true - isCaster{} false]}` (`@ENO`) | Every entity within `r` of a totem's location, closest first. Conditions: `isPlayer`, `isCaster` |
-| `@EntitiesInRadius{r=4}` (`@EIR`) | Same, around the caster |
+| `@EntitiesNearOrigin{r=4;Conditions=[ - isPlayer{} true - isCaster{} false]}` (`@ENO`) | Every entity within `r` of a totem's location, closest first. Conditions: `isPlayer`, `isCaster`, `isMob`, `hasTag{t=...}`, `faction{faction=...}` |
+| `@EntitiesInRadius{r=4}` (`@EIR`, `@LivingEntitiesInRadius`, `@LEIR`) | Same, around the caster |
+| `@PlayersInRadius{r=10}` | Every player within `r` of the caster |
 | `@ModelPart{p=tnt2}` | The position of that BetterModel bone (falls back to chest height) |
-| `@PIR{r=2}` | The nearest player within `r` blocks. If nobody is there, the line is skipped |
+| `@PIR{r=2}` | The nearest player within `r` blocks (`limit` defaults to 1). If nobody is there, the line is skipped |
+| `@Origin` | A totem's location, or the caster's location outside a totem |
+| `@Location{x=0;y=64;z=0;w=world}` | A fixed location; `w` (or `world`) is the world, default the caster's |
+| `@TargetLocation` (`@TL`) | The location of the trigger/target entity |
+| `@Owner`, `@Parent` | The entity whose `summon` created the caster. If there is none, the line is skipped |
+
+All multi-target targeters (`@EntitiesNearOrigin`, `@EntitiesInRadius`, `@PlayersInRadius`, `@PIR`) also take `limit=<n>` and `sort=nearest|farthest|random`, and run the mechanic once per target. An unknown targeter is logged once and the line targets the default target.
 
 ## Conditions
 
