@@ -55,3 +55,17 @@ Skills:
 ```
 
 `my_model_id` must exist in BetterModel. Test it first with `/bettermodel spawn my_model_id`.
+
+## PlaceholderAPI (optional)
+
+With [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/) installed BetterMob registers these placeholders:
+
+| Placeholder | Value |
+|---|---|
+| `%bettermob_mobs_alive%` | Number of loaded BetterMob mobs |
+| `%bettermob_mobs_alive_<id>%` | Number of loaded mobs with that id |
+| `%bettermob_loaded_mobs%` | Registered mob definitions |
+| `%bettermob_loaded_skills%` | Registered skills |
+| `%bettermob_loaded_items%` | Registered items |
+
+Placeholders from any expansion are also resolved in a mob's `Display:` name and in the text of the `command{c=...}` and `message{m=...}` mechanics. The player is the trigger if it is a player, otherwise the caster. Without PlaceholderAPI nothing changes.
