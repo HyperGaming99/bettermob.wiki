@@ -39,8 +39,9 @@ automatically, so a MythicMobs-style `my_mob:` block pasted into its own file wo
 | `Modules.ThreatTable` | false | Re-target whoever dealt the most damage, every second |
 | `DamageModifiers` | - | List like `- FIRE 1.2`, multiplies damage of that cause |
 | `Skills` | - | Skill lines with triggers, see [Skills](Skills) |
+| `Drops` | - | Drop table names and/or drop lines, see [Drop tables](Drop-Tables) |
 
-Unknown fields (for example `Drops`, `Faction`, `Equipment`) are ignored.
+Unknown fields (for example `Faction`, `Equipment`) are ignored.
 
 ## Options
 
@@ -51,7 +52,7 @@ Unknown fields (for example `Drops`, `Faction`, `Equipment`) are ignored.
 | `KnockbackResistance` | vanilla | Knockback resistance attribute |
 | `Silent` | false | No sounds |
 | `Invincible` | false | Invulnerable |
-| `PreventOtherDrops` | false | Clear the vanilla drops on death |
+| `PreventOtherDrops` | false | Clear the vanilla drops and experience on death |
 | `PreventRenaming` | false | Name tags don't work |
 | `PreventLeashing` | false | Can't be leashed |
 | `AlwaysShowName` | false | Show the name tag permanently |

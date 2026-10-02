@@ -13,6 +13,7 @@ unsupported is logged as a warning and skipped, it never breaks the rest of a sk
 | [Commands](Commands) | All `/bettermob` commands and the permission |
 | [Mobs](Mobs) | The mob file format and every option |
 | [Skills](Skills) | Triggers, mechanics, conditions and targeters |
+| [Drop tables](Drop-Tables) | What mobs drop, `Drops:` and `droptables/` |
 | [Items](Items) | Custom items, `~onUse` skills, `/bettermob give` |
 | [Packs](Packs) | Content packs, importing MythicMobs packs |
 | [Developer API](Developer-API) | Events, custom mechanics, Maven dependency |

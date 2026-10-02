@@ -1,7 +1,7 @@
 # Packs
 
 A pack is a folder in `plugins/BetterMob/packs/`. It has its own `mobs/`, `skills/` and
-`items/` folders (any capitalisation, any nesting), loaded on top of the plugin's own.
+`items/` and `droptables/` folders (any capitalisation, any nesting), loaded on top of the plugin's own.
 
 ```
 packs/
