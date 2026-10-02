@@ -43,7 +43,8 @@ Written as `~onTrigger` at the end of a mob or item line.
 | `~onLoad` | The mob's chunk is loaded again (restart, chunk reload). The model is reattached |
 | `~onInteract` | A player right-clicks the mob. `@trigger` is the player |
 | `~onDamaged` | The mob is hit. `@trigger` is the attacker |
-| `~onAttack` | The mob hits something. `@trigger` is the victim |
+| `~onAttack` | The mob hits something in melee (projectiles don't count). `@trigger` is the victim |
+| `~onShoot` | The mob shoots with a bow or crossbow. `@trigger` is its target. `CancelEvent` stops the vanilla arrow |
 | `~onDeath` | The mob dies (the body still exists, so sounds and effects work) |
 | `~onTimer:<ticks>` | Repeatedly, default every 20 ticks |
 | `~onUse` | Items only: right-click with the item in the main hand |
@@ -69,7 +70,7 @@ Written as `~onTrigger` at the end of a mob or item line.
 | `breakblock` | `usetool` | Break the target block |
 | `setblock` | `m` material | Replace the block at the target |
 | `damage` | `amount` | Damage the target with the caster as attacker. Does not fire `~onAttack` again |
-| `throw` | `velocity`, `velocityY` | Fling the target away from the caster (`velocity` is divided by 10, `velocityY` is blocks per tick) |
+| `throw` | `velocity`, `velocityY` | Fling the target away from the caster (`velocity` and `velocityY` are both divided by 10) |
 | `lunge` | `velocity`, `velocityY` | The caster dashes toward the target |
 | `gcd` | `ticks` | Start the global cooldown checked by the `offgcd` condition |
 | `spin` | `duration` ticks, `velocity` degrees per tick | Spin the target |
@@ -79,6 +80,11 @@ Written as `~onTrigger` at the end of a mob or item line.
 | `addtag` / `removetag` | `t` | Mark the target, check it with `hastag` |
 | `onDamaged`, `aura` | `auraName`, `time` | Remember a named aura on the target for `time` ticks (forever without it). Only `hasaura` sees it, see below |
 | `bodyrotation` | - | Accepted and ignored, so packs that use it don't spam the console |
+| `ignite` | `t` | Set the target on fire for `t` ticks |
+| `stun` | `d` | Disable the target mob's AI for `d` ticks |
+| `setNoDamageTicks` | `ticks` | Set the target's invulnerability ticks (0 = can be hit again at once) |
+| `shoot` | `type=arrow`, `velocity`, `damage`, `oh=[ ... ]` | Fire an arrow at the target. The `oh` lines run when it hits; the hit entity is their target |
+| `totem` | `os=[ ... ]`, `yo` | Run the `os` lines once at the targeter's location (shifted up by `yo`); `@EntitiesNearOrigin` inside them is centred there. `md`, `ot`, `oe` are ignored |
 | `cancelevent` | - | Cancel the event that triggered the skill. For `~onAttack`/`~onDamaged` that is the damage event, so the vanilla hit is suppressed |
 | `cancelskill` | - | Stop the rest of the skill |
 
@@ -98,6 +104,9 @@ A line of its own, `delay 20`, pauses the rest of the skill for 20 ticks.
 | `@Forward{f=1.5;uel=true;yoffset=-1;rotate=-22}` | A point in front of the caster. `f` distance, `uel` start at eye height, `yoffset` vertical shift, `rotate` degrees sideways (positive = right) |
 | `@SelfLocation{x=0;y=-1;z=0}` | The caster's position, optionally shifted |
 | `@ObstructingBlock` | The block the caster is looking at (up to 2.5 blocks) |
+| `@EntitiesNearOrigin{r=4;Conditions=[ - isPlayer{} true - isCaster{} false]}` (`@ENO`) | Every entity within `r` of a totem's location, closest first. Conditions: `isPlayer`, `isCaster` |
+| `@EntitiesInRadius{r=4}` (`@EIR`) | Same, around the caster |
+| `@ModelPart{p=tnt2}` | The position of that BetterModel bone (falls back to chest height) |
 | `@PIR{r=2}` | The nearest player within `r` blocks. If nobody is there, the line is skipped |
 
 ## Conditions
@@ -110,7 +119,11 @@ A line of its own, `delay 20`, pauses the rest of the skill for 20 ticks.
 | `hastag{t=pet}` | The caster has the tag set by `addtag` |
 | `hasaura{n=spawn}` | The aura of that name is active on the caster |
 | `onblock{b=GRASS_BLOCK}` | The block under the caster is one of these |
+| `skillOnCooldown{skill=x}` | That skill's `Cooldown:` is still running for the caster |
+| `distance{d=0-6}` | Distance to the trigger/target is in range (also `>3`, `<=5`) |
 | `blocktype{type=OAK_LOG,SPRUCE_LOG}` | The obstructing block is one of these (used in `TargetConditions`) |
+
+A skill can have `Cooldown: <seconds>` (per caster). A `Conditions`/`TargetConditions` entry ending in `castinstead <skill>` casts that skill instead when it holds. A line without a targeter uses the target of the line that called its skill. In parameters, `<caster.damage>` and `<caster.name>` are replaced.
 
 Write `onground{} true` or `onground{} false` to require a value. Any mechanic line can end
 with `?condition{...}`, or `?!condition{...}` to negate it.
@@ -120,7 +133,6 @@ Conditions BetterMob doesn't know (variables, factions, ...) are logged and trea
 
 ## Not supported
 
-Variables, factions, and several MythicMobs mechanics: `stun`, `freeze`, `shoot` (custom projectiles),
-`totem`, `setNoDamageTicks`, the `~onShoot` trigger and the `skillOnCooldown` condition. An aura only
+Variables, factions, and several MythicMobs mechanics: `freeze`, projectiles other than arrows, and `totem` durations (`md`, `ot`, `oe`). An aura only
 records its name, the `cE` and `oS=[...]` effects of `onDamaged{...}` are not run. They produce a warning like
 `Skill-Mechanic 'stun' wird nicht unterstuetzt` and are skipped.
