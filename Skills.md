@@ -78,7 +78,7 @@ Written as `~onTrigger` at the end of a mob or item line.
 | `effect:particlering` | `particle`, `radius`, `points`, `amount`, `hS`, `vS` | Ring of particles |
 | `equip` | `item=<item>:<slot>` | Put a registered item or material into a slot: `HAND` (default), `OFFHAND`, `HEAD`, `CHEST`, `LEGS`, `FEET`. The slot's drop chance is set to 0 |
 | `addtag` / `removetag` | `t` | Mark the target, check it with `hastag` |
-| `onDamaged`, `aura` | `auraName`, `time` | Remember a named aura on the target for `time` ticks (forever without it). Only `hasaura` sees it, see below |
+| `onDamaged`, `onAttack`, `onDeath`, `onShoot`, `aura` | `auraName`, `time`, `cE`, `oS`, `oE`, `oT`, `i`, `oH` | Put a named aura on the target for `time` ticks (forever without it). `hasaura` sees it. `oS=[ ... ]` runs at the start, `oE` at the end, `oT` every `i` ticks (default 20), `oH` each time the matching event happens to that entity (`onDamaged` = it is hit, `onAttack` = it hits, ...). `cE=true` cancels that event while the aura is active |
 | `bodyrotation` | `headUneven`, `bodyUneven`, `minHead`, `maxHead`, `minBody`, `maxBody`, `stable`, `duration`, `delay` | Set how far the model's head and body may turn apart (BetterModel only; ModelEngine models ignore it) |
 | `ignite` | `t` | Set the target on fire for `t` ticks |
 | `stun` | `d` | Disable the target mob's AI for `d` ticks |
@@ -134,6 +134,6 @@ Conditions BetterMob doesn't know (variables, factions, ...) are logged and trea
 
 ## Not supported
 
-Variables, factions, and several MythicMobs mechanics: `freeze`, projectiles other than arrows. An aura only
-records its name, the `cE` and `oS=[...]` effects of `onDamaged{...}` are not run. They produce a warning like
-`Skill-Mechanic 'stun' wird nicht unterstuetzt` and are skipped.
+Variables, factions, and several MythicMobs mechanics: `freeze`, projectiles other than arrows. Mechanics inside aura
+effects that aren't supported (for example `velocity`) produce a warning like
+`Skill-Mechanic 'velocity' wird nicht unterstuetzt` and are skipped.
