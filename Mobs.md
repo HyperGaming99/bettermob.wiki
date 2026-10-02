@@ -75,8 +75,31 @@ AITargetSelectors:
   - clear
 ```
 
-Names are matched loosely (case, `_` and `-` are ignored, partial names match). An entry
-the mob doesn't have is logged and skipped.
+Names are matched loosely (case, `_` and `-` are ignored, partial names match). Parameters
+in braces, like `meleeattack{attackReach=2}`, are ignored. An entry the mob doesn't have is
+logged and skipped.
+
+MythicMobs names that differ from Paper's are translated:
+
+| You write | Paper goal |
+|---|---|
+| `meleeattack` | `melee_attack` |
+| `attacker` | `hurt_by` (fight back against whoever hit it) |
+| `players` / `nearestplayer` | `nearest_attackable` |
+| `lookatplayers` | `look_at_player` |
+| `fleeplayers` | `avoid_entity` |
+
+A mob that should fight back needs both a melee goal and a target goal after `clear`:
+
+```yaml
+AIGoalSelectors:
+  - clear
+  - meleeattack
+  - randomstroll
+AITargetSelectors:
+  - clear
+  - attacker
+```
 
 ## Models
 
