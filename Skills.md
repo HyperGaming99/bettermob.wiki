@@ -86,7 +86,7 @@ Written as `~onTrigger` at the end of a mob or item line.
 | `freeze` | `ticks` | Freeze the target (powder-snow overlay) for `ticks` ticks, default 140 |
 | `setNoDamageTicks` | `ticks` | Set the target's invulnerability ticks (0 = can be hit again at once) |
 | `shoot` | `type=arrow`, `velocity`, `damage`, `oh=[ ... ]` | Fire an arrow at the target. The `oh` lines run when it hits; the hit entity is their target |
-| `totem` | `os`, `ot`, `oe`, `md`, `i`, `yo` | Run `os=[ ... ]` once at the targeter's location (shifted up by `yo`); `@EntitiesNearOrigin` inside is centred there. With `md` (ticks) `ot=[ ... ]` repeats every `i` ticks (default 20) and `oe=[ ... ]` runs at the end. Stops early if the caster dies. `oh` is ignored |
+| `totem` | `os`, `ot`, `oe`, `md`, `i`, `oh`, `yo` | Run `os=[ ... ]` once at the targeter's location (shifted up by `yo`); `@EntitiesNearOrigin` inside is centred there. With `md` (ticks) `ot=[ ... ]` repeats every `i` ticks (default 20) and `oe=[ ... ]` runs at the end. Stops early if the caster dies. With `oh=[ ... ]` an invisible, unbreakable body is placed at the totem for `md` ticks (default 100); the lines run whenever someone hits it, with the attacker as target |
 | `cancelevent` | - | Cancel the event that triggered the skill. For `~onAttack`/`~onDamaged` that is the damage event, so the vanilla hit is suppressed |
 | `cancelskill` | - | Stop the rest of the skill |
 
