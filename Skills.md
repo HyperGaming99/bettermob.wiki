@@ -84,7 +84,7 @@ Written as `~onTrigger` at the end of a mob or item line.
 | `stun` | `d` | Disable the target mob's AI for `d` ticks |
 | `setNoDamageTicks` | `ticks` | Set the target's invulnerability ticks (0 = can be hit again at once) |
 | `shoot` | `type=arrow`, `velocity`, `damage`, `oh=[ ... ]` | Fire an arrow at the target. The `oh` lines run when it hits; the hit entity is their target |
-| `totem` | `os=[ ... ]`, `yo` | Run the `os` lines once at the targeter's location (shifted up by `yo`); `@EntitiesNearOrigin` inside them is centred there. `md`, `ot`, `oe` are ignored |
+| `totem` | `os`, `ot`, `oe`, `md`, `i`, `yo` | Run `os=[ ... ]` once at the targeter's location (shifted up by `yo`); `@EntitiesNearOrigin` inside is centred there. With `md` (ticks) `ot=[ ... ]` repeats every `i` ticks (default 20) and `oe=[ ... ]` runs at the end. Stops early if the caster dies. `oh` is ignored |
 | `cancelevent` | - | Cancel the event that triggered the skill. For `~onAttack`/`~onDamaged` that is the damage event, so the vanilla hit is suppressed |
 | `cancelskill` | - | Stop the rest of the skill |
 
@@ -133,6 +133,6 @@ Conditions BetterMob doesn't know (variables, factions, ...) are logged and trea
 
 ## Not supported
 
-Variables, factions, and several MythicMobs mechanics: `freeze`, projectiles other than arrows, and `totem` durations (`md`, `ot`, `oe`). An aura only
+Variables, factions, and several MythicMobs mechanics: `freeze`, projectiles other than arrows. An aura only
 records its name, the `cE` and `oS=[...]` effects of `onDamaged{...}` are not run. They produce a warning like
 `Skill-Mechanic 'stun' wird nicht unterstuetzt` and are skipped.
