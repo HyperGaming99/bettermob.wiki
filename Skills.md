@@ -81,7 +81,9 @@ Written as `~onTrigger` at the end of a mob or item line.
 | `onDamaged`, `onAttack`, `onDeath`, `onShoot`, `aura` | `auraName`, `time`, `cE`, `oS`, `oE`, `oT`, `i`, `oH` | Put a named aura on the target for `time` ticks (forever without it). `hasaura` sees it. `oS=[ ... ]` runs at the start, `oE` at the end, `oT` every `i` ticks (default 20), `oH` each time the matching event happens to that entity (`onDamaged` = it is hit, `onAttack` = it hits, ...). `cE=true` cancels that event while the aura is active |
 | `bodyrotation` | `headUneven`, `bodyUneven`, `minHead`, `maxHead`, `minBody`, `maxBody`, `stable`, `duration`, `delay` | Set how far the model's head and body may turn apart (BetterModel only; ModelEngine models ignore it) |
 | `ignite` | `t` | Set the target on fire for `t` ticks |
-| `stun` | `d` | Disable the target mob's AI for `d` ticks |
+| `stun` | `d`, `ai`, `g`, `f` | Stun the target mob for `d` ticks: `ai` (default true) turns its AI off, `g=true` also turns gravity off, `f=true` holds it still (velocity 0 every tick) |
+| `velocity` | `m`, `x`, `y`, `z`, `repeat`, `repeatInterval` | Change the target's velocity. `m` is `SET` (default), `ADD`, `MULTIPLY` or `DIVIDE`; `repeat` applies it that many more times, every `repeatInterval` ticks |
+| `freeze` | `ticks` | Freeze the target (powder-snow overlay) for `ticks` ticks, default 140 |
 | `setNoDamageTicks` | `ticks` | Set the target's invulnerability ticks (0 = can be hit again at once) |
 | `shoot` | `type=arrow`, `velocity`, `damage`, `oh=[ ... ]` | Fire an arrow at the target. The `oh` lines run when it hits; the hit entity is their target |
 | `totem` | `os`, `ot`, `oe`, `md`, `i`, `yo` | Run `os=[ ... ]` once at the targeter's location (shifted up by `yo`); `@EntitiesNearOrigin` inside is centred there. With `md` (ticks) `ot=[ ... ]` repeats every `i` ticks (default 20) and `oe=[ ... ]` runs at the end. Stops early if the caster dies. `oh` is ignored |
@@ -134,6 +136,6 @@ Conditions BetterMob doesn't know (variables, factions, ...) are logged and trea
 
 ## Not supported
 
-Variables, factions, and several MythicMobs mechanics: `freeze`, projectiles other than arrows. Mechanics inside aura
+Variables, factions, and several MythicMobs mechanics: projectiles other than arrows. Mechanics inside aura
 effects that aren't supported (for example `velocity`) produce a warning like
 `Skill-Mechanic 'velocity' wird nicht unterstuetzt` and are skipped.
