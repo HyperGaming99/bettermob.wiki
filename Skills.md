@@ -74,7 +74,7 @@ Written as `~onTrigger` at the end of a mob or item line.
 | `lunge` | `velocity`, `velocityY` | The caster dashes toward the target |
 | `gcd` | `ticks` | Start the global cooldown checked by the `offgcd` condition |
 | `spin` | `duration` ticks, `velocity` degrees per tick | Spin the target |
-| `effect:particles` (`e:p`) | `p`, `amount`, `hS`, `vS`, `speed` | Spawn particles |
+| `effect:particles` (`e:p`) | `p`, `amount`, `hS`, `vS`, `speed`, `y`, `repeat`, `repeatInterval` | Spawn particles. `y` shifts them up; `repeat` spawns them that many more times every `repeatInterval` ticks, following a moving target (entity, `@ModelPart`, `@Forward`) |
 | `effect:particlering` | `particle`, `radius`, `points`, `amount`, `hS`, `vS` | Ring of particles |
 | `equip` | `item=<item>:<slot>` | Put a registered item or material into a slot: `HAND` (default), `OFFHAND`, `HEAD`, `CHEST`, `LEGS`, `FEET`. The slot's drop chance is set to 0 |
 | `addtag` / `removetag` | `t` | Mark the target, check it with `hastag` |
