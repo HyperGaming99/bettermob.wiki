@@ -136,6 +136,6 @@ Conditions BetterMob doesn't know (variables, factions, ...) are logged and trea
 
 ## Not supported
 
-Variables, factions, and several MythicMobs mechanics: projectiles other than arrows. Mechanics inside aura
+Variables and several MythicMobs mechanics: projectiles other than arrows. Mechanics inside aura
 effects that aren't supported (for example `velocity`) produce a warning like
 `Skill-Mechanic 'velocity' wird nicht unterstuetzt` and are skipped.
