@@ -51,6 +51,10 @@ you reloaded after adding it. Mobs that were already spawned keep their old defi
 The plugin isn't enabled. Check `/plugins` and the console at startup for an error from
 `[BetterMob]`. Also make sure you typed only the command into chat.
 
+## A skill does nothing and the console is quiet
+
+Turn on debug with `/bettermob debug verbose` (and `/bettermob debug filter <mob id>`), trigger the skill again and read why it stopped. See [Commands](Commands#debug-output).
+
 ## Still stuck?
 
 Open an issue at https://github.com/HyperGaming99/bettermob/issues with your Paper version,
