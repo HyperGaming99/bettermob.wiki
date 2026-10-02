@@ -33,6 +33,7 @@ automatically, so a MythicMobs-style `my_mob:` block pasted into its own file wo
 | `Health` | 20 | Max health |
 | `Damage` | 2 | Attack damage |
 | `RemoveAi` | false | Disable the AI completely |
+| `Faction` | none | Mobs with the same faction never target or damage each other (also through projectiles and skills). Names are case-insensitive |
 | `AIGoalSelectors` | - | Movement/look/jump goals, see below |
 | `AITargetSelectors` | - | Targeting goals, see below |
 | `Options` | - | See the table below |
@@ -41,7 +42,7 @@ automatically, so a MythicMobs-style `my_mob:` block pasted into its own file wo
 | `Skills` | - | Skill lines with triggers, see [Skills](Skills) |
 | `Drops` | - | Drop table names and/or drop lines, see [Drop tables](Drop-Tables) |
 
-Unknown fields (for example `Faction`, `Equipment`) are ignored.
+Unknown fields (for example `Equipment`) are ignored.
 
 ## Options
 

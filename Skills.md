@@ -117,6 +117,7 @@ A line of its own, `delay 20`, pauses the rest of the skill for 20 ticks.
 | `onground` | The caster stands on the ground |
 | `chance{chance=0.75}` | A random roll succeeds (0 to 1) |
 | `hastag{t=pet}` | The caster has the tag set by `addtag` |
+| `faction{faction=Elite,Other}` | The caster (or, inside `@EntitiesNearOrigin`/`@EntitiesInRadius` conditions, each candidate) belongs to one of these factions. Set with `Faction:` in the mob file |
 | `hasaura{n=spawn}` | The aura of that name is active on the caster |
 | `onblock{b=GRASS_BLOCK}` | The block under the caster is one of these |
 | `skillOnCooldown{skill=x}` | That skill's `Cooldown:` is still running for the caster |
