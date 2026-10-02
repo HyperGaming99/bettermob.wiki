@@ -33,7 +33,7 @@ automatically, so a MythicMobs-style `my_mob:` block pasted into its own file wo
 | `Health` | 20 | Max health |
 | `Damage` | 2 | Attack damage |
 | `RemoveAi` | false | Disable the AI completely |
-| `Faction` | none | Mobs with the same faction never target or damage each other (also through projectiles and skills). Names are case-insensitive |
+| `Faction` | none | Mobs with the same faction never target or damage each other (also through projectiles and skills). Names are case-insensitive. Players can join a faction too, see below |
 | `AIGoalSelectors` | - | Movement/look/jump goals, see below |
 | `AITargetSelectors` | - | Targeting goals, see below |
 | `Options` | - | See the table below |
@@ -151,3 +151,16 @@ my_display:
 ```
 
 Triggers work for every living entity, armor stands included.
+
+## Player factions
+
+A player belongs to a faction when they have the permission `bettermob.faction.<name>` (name in lower case) or are listed under `factions:` in `config.yml`, by name or UUID:
+
+```yaml
+factions:
+  elite:
+    - PlayerName
+    - 123e4567-e89b-12d3-a456-426614174000
+```
+
+Mobs of that faction then never target that player, and the player can't hurt them. Without the permission or an entry a player is in no faction, operators included. Two players are never "the same faction" to each other, only mobs trigger the rule.
