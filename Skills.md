@@ -67,11 +67,15 @@ Written as `~onTrigger` at the end of a mob or item line.
 | `command` | `c`: command | Run a console command. `<caster.name>` and `<target.name>` are replaced |
 | `takeitem` | `i` item ID, `a` amount | Take items from the target player |
 | `breakblock` | `usetool` | Break the target block |
+| `setblock` | `m` material | Replace the block at the target |
+| `damage` | `amount` | Damage the target with the caster as attacker. Does not fire `~onAttack` again |
+| `throw` | `velocity`, `velocityY` | Fling the target away from the caster (`velocity` is divided by 10, `velocityY` is blocks per tick) |
+| `lunge` | `velocity`, `velocityY` | The caster dashes toward the target |
 | `gcd` | `ticks` | Start the global cooldown checked by the `offgcd` condition |
 | `spin` | `duration` ticks, `velocity` degrees per tick | Spin the target |
 | `effect:particles` (`e:p`) | `p`, `amount`, `hS`, `vS`, `speed` | Spawn particles |
 | `effect:particlering` | `particle`, `radius`, `points`, `amount`, `hS`, `vS` | Ring of particles |
-| `cancelevent` | - | Cancel the event that triggered the skill |
+| `cancelevent` | - | Cancel the event that triggered the skill. For `~onAttack`/`~onDamaged` that is the damage event, so the vanilla hit is suppressed |
 | `cancelskill` | - | Stop the rest of the skill |
 
 Every mechanic also accepts:
@@ -88,7 +92,7 @@ A line of its own, `delay 20`, pauses the rest of the skill for 20 ticks.
 | `@self` | The caster (default) |
 | `@trigger`, `@target` | The entity that caused the trigger (falls back to the caster) |
 | `@Forward{f=1.5;uel=true;yoffset=-1;rotate=-22}` | A point in front of the caster. `f` distance, `uel` start at eye height, `yoffset` vertical shift, `rotate` degrees sideways (positive = right) |
-| `@SelfLocation` | The caster's position |
+| `@SelfLocation{x=0;y=-1;z=0}` | The caster's position, optionally shifted |
 | `@ObstructingBlock` | The block the caster is looking at (up to 2.5 blocks) |
 | `@PIR{r=2}` | The nearest player within `r` blocks. If nobody is there, the line is skipped |
 
@@ -98,6 +102,7 @@ A line of its own, `delay 20`, pauses the rest of the skill for 20 ticks.
 |---|---|
 | `offgcd` | The global cooldown set with `gcd` has run out |
 | `onground` | The caster stands on the ground |
+| `onblock{b=GRASS_BLOCK}` | The block under the caster is one of these |
 | `blocktype{type=OAK_LOG,SPRUCE_LOG}` | The obstructing block is one of these (used in `TargetConditions`) |
 
 Write `onground{} true` or `onground{} false` to require a value. Any mechanic line can end
