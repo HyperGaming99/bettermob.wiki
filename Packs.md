@@ -1,0 +1,46 @@
+# Packs
+
+A pack is a folder in `plugins/BetterMob/packs/`. It has its own `mobs/`, `skills/` and
+`items/` folders (any capitalisation, any nesting), loaded on top of the plugin's own.
+
+```
+packs/
+└── nogs_menagerie/
+    ├── Mobs/
+    │   └── companions/...
+    ├── Skills/
+    └── Items/
+```
+
+## Disabling a pack
+
+`plugins/BetterMob/config.yml`:
+
+```yaml
+DisabledPacks:
+  - nogs_menagerie
+```
+
+then `/bettermob reload`. `/bettermob packs` shows what was found.
+
+## Importing a MythicMobs pack
+
+1. Copy the pack folder into `packs/`.
+2. Install the model plugin the pack uses (BetterModel or ModelEngine) **and the models**.
+   Packs usually contain only the YAML, not the model files.
+3. `/bettermob reload` and watch the console.
+
+What to expect:
+
+- Mob, skill and item files are found recursively, wherever they are in the pack.
+- Mobs, skills and items with the same ID as an earlier one are skipped with a warning.
+- Mechanics, conditions and targeters BetterMob doesn't have are logged once per use and
+  skipped. The rest of the skill still runs.
+- Things the pack gets from other plugins (for example a command like `/nstc givecard`)
+  need those plugins on the server.
+
+## Tips
+
+- Check a pack's skills one by one with `/bettermob skill <id>`.
+- If a model doesn't show, first test it directly with `/bettermodel spawn <model id>`.
+  See [Troubleshooting](Troubleshooting).

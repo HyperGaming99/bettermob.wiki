@@ -1,0 +1,113 @@
+# Mobs
+
+A mob file can hold **one mob** (fields at the file root, ID = file name) or **many mobs**
+(every top-level key is a mob ID):
+
+```yaml
+# mobs/skeleton_knight.yml  ->  mob "skeleton_knight"
+Type: SKELETON
+Display: '&c&lSkeleton Knight'
+Health: 60
+```
+
+```yaml
+# mobs/horses.yml  ->  mobs "red_horse" and "blue_horse"
+red_horse:
+  Type: HORSE
+  Health: 30
+blue_horse:
+  Type: HORSE
+  Health: 30
+```
+
+A file with exactly one top-level key and no `Type` at the root is unwrapped
+automatically, so a MythicMobs-style `my_mob:` block pasted into its own file works.
+
+## Top-level fields
+
+| Field | Default | Description |
+|---|---|---|
+| `Type` | `ZOMBIE` | Vanilla entity type (any `EntityType`, case-insensitive) |
+| `Display` | `&f<id>` | Name, `&` color codes |
+| `Model` | mob ID | BetterModel model attached automatically, see below |
+| `Health` | 20 | Max health |
+| `Damage` | 2 | Attack damage |
+| `RemoveAi` | false | Disable the AI completely |
+| `AIGoalSelectors` | - | Movement/look/jump goals, see below |
+| `AITargetSelectors` | - | Targeting goals, see below |
+| `Options` | - | See the table below |
+| `Modules.ThreatTable` | false | Re-target whoever dealt the most damage, every second |
+| `DamageModifiers` | - | List like `- FIRE 1.2`, multiplies damage of that cause |
+| `Skills` | - | Skill lines with triggers, see [Skills](Skills) |
+
+Unknown fields (for example `Drops`, `Faction`, `Equipment`) are ignored.
+
+## Options
+
+| Option | Default | Description |
+|---|---|---|
+| `Collidable` | true | Entity collision |
+| `MovementSpeed` | vanilla | Movement speed attribute |
+| `KnockbackResistance` | vanilla | Knockback resistance attribute |
+| `Silent` | false | No sounds |
+| `Invincible` | false | Invulnerable |
+| `PreventOtherDrops` | false | Clear the vanilla drops on death |
+| `PreventRenaming` | false | Name tags don't work |
+| `PreventLeashing` | false | Can't be leashed |
+| `AlwaysShowName` | false | Show the name tag permanently |
+| `PreventSunburn` | true | Zombies and skeletons don't burn in daylight |
+| `Invisible` | false | Hide the body, equipment stays visible |
+| `CanMove` | true | `false` = no AI and no gravity, the mob floats in place |
+| `Interactable` | true | `false` = right clicks and equipment swaps are cancelled |
+| `Marker` | false | Armor stands only: no hitbox |
+| `ItemHead` | - | ID of a registered [item](Items) worn on the head |
+
+## AI goals
+
+Paper can only reuse goals the mob already has, it can't invent new ones. `clear` removes
+the whole category, every other entry re-adds a matching vanilla goal:
+
+```yaml
+AIGoalSelectors:
+  - clear
+  - randomstroll        # matches e.g. water_avoiding_random_stroll
+AITargetSelectors:
+  - clear
+```
+
+Names are matched loosely (case, `_` and `-` are ignored, partial names match). An entry
+the mob doesn't have is logged and skipped.
+
+## Models
+
+BetterMob attaches a BetterModel model in two ways:
+
+1. **Automatically** through `Model:` (default: the mob ID). If no BetterModel model with
+   that name exists, nothing happens and nothing is logged.
+2. **Through a skill**: `model{mid=...} @self ~onSpawn` (and `~onLoad`). If a mob has such a
+   skill, the automatic way is skipped, otherwise the two would fight each other.
+
+The vanilla body is hidden automatically once a model is attached. For ModelEngine use
+`modelengine{mid=...}` instead of `model{...}`.
+
+## Armor-stand display mobs
+
+Floating, hands-off displays (for example a card hovering in front of a player):
+
+```yaml
+my_display:
+  Type: ARMOR_STAND
+  Display: '&7Label'
+  Options:
+    Invisible: true
+    CanMove: false
+    Interactable: false
+    Marker: true
+    Invincible: true
+    AlwaysShowName: true
+    ItemHead: my_item
+  Skills:
+    - remove{delay=60} @self ~onSpawn
+```
+
+Triggers work for every living entity, armor stands included.
