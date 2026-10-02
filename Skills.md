@@ -79,7 +79,7 @@ Written as `~onTrigger` at the end of a mob or item line.
 | `equip` | `item=<item>:<slot>` | Put a registered item or material into a slot: `HAND` (default), `OFFHAND`, `HEAD`, `CHEST`, `LEGS`, `FEET`. The slot's drop chance is set to 0 |
 | `addtag` / `removetag` | `t` | Mark the target, check it with `hastag` |
 | `onDamaged`, `aura` | `auraName`, `time` | Remember a named aura on the target for `time` ticks (forever without it). Only `hasaura` sees it, see below |
-| `bodyrotation` | - | Accepted and ignored, so packs that use it don't spam the console |
+| `bodyrotation` | `headUneven`, `bodyUneven`, `minHead`, `maxHead`, `minBody`, `maxBody`, `stable`, `duration`, `delay` | Set how far the model's head and body may turn apart (BetterModel only; ModelEngine models ignore it) |
 | `ignite` | `t` | Set the target on fire for `t` ticks |
 | `stun` | `d` | Disable the target mob's AI for `d` ticks |
 | `setNoDamageTicks` | `ticks` | Set the target's invulnerability ticks (0 = can be hit again at once) |
