@@ -85,7 +85,7 @@ Written as `~onTrigger` at the end of a mob or item line.
 | `velocity` | `m`, `x`, `y`, `z`, `repeat`, `repeatInterval` | Change the target's velocity. `m` is `SET` (default), `ADD`, `MULTIPLY` or `DIVIDE`; `repeat` applies it that many more times, every `repeatInterval` ticks |
 | `freeze` | `ticks` | Freeze the target (powder-snow overlay) for `ticks` ticks, default 140 |
 | `setNoDamageTicks` | `ticks` | Set the target's invulnerability ticks (0 = can be hit again at once) |
-| `shoot` | `type=arrow`, `velocity`, `damage`, `oh=[ ... ]` | Fire an arrow at the target. The `oh` lines run when it hits; the hit entity is their target |
+| `shoot` | `type`, `velocity`, `damage`, `spread`, `gravity`, `oh`, `oe`, `ot`, `i` | Fire a projectile at the target. `type` is `arrow` (default), `spectral_arrow`, `trident`, `snowball`, `egg`, `fireball` or `smallfireball` (fireballs don't explode or burn; they deal `damage`). `spread` is a random cone in degrees, `gravity=false` makes it fly straight. `oh=[ ... ]` runs on a hit with the hit entity as target, `oe=[ ... ]` when it ends anywhere (at its location), `ot=[ ... ]` every `i` ticks (default 5) while it flies |
 | `totem` | `os`, `ot`, `oe`, `md`, `i`, `oh`, `yo` | Run `os=[ ... ]` once at the targeter's location (shifted up by `yo`); `@EntitiesNearOrigin` inside is centred there. With `md` (ticks) `ot=[ ... ]` repeats every `i` ticks (default 20) and `oe=[ ... ]` runs at the end. Stops early if the caster dies. With `oh=[ ... ]` an invisible, unbreakable body is placed at the totem for `md` ticks (default 100); the lines run whenever someone hits it, with the attacker as target |
 | `cancelevent` | - | Cancel the event that triggered the skill. For `~onAttack`/`~onDamaged` that is the damage event, so the vanilla hit is suppressed |
 | `cancelskill` | - | Stop the rest of the skill |
@@ -136,6 +136,6 @@ Conditions BetterMob doesn't know (variables, factions, ...) are logged and trea
 
 ## Not supported
 
-Variables and several MythicMobs mechanics: projectiles other than arrows. Mechanics inside aura
+Variables and several MythicMobs mechanics. Mechanics inside aura
 effects that aren't supported (for example `velocity`) produce a warning like
 `Skill-Mechanic 'velocity' wird nicht unterstuetzt` and are skipped.
