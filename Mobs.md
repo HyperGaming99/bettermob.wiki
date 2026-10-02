@@ -52,7 +52,7 @@ Unknown fields (for example `Faction`, `Equipment`) are ignored.
 | `KnockbackResistance` | vanilla | Knockback resistance attribute |
 | `Silent` | false | No sounds |
 | `Invincible` | false | Invulnerable |
-| `PreventOtherDrops` | false | Clear the vanilla drops and experience on death |
+| `PreventOtherDrops` | false | Clear the vanilla drops and experience on death. Happens automatically when the mob has `Drops:` |
 | `PreventRenaming` | false | Name tags don't work |
 | `PreventLeashing` | false | Can't be leashed |
 | `AlwaysShowName` | false | Show the name tag permanently |

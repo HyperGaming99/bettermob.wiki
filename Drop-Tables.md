@@ -68,7 +68,7 @@ nm_bison:
   - DIAMOND 1 5%
 ```
 
-`PreventOtherDrops: true` removes the vanilla drops **and** the vanilla experience, so only what
-the mob defines drops. Without it, your drops are added to the vanilla ones.
+As soon as a mob has a `Drops:` list, its vanilla drops **and** vanilla experience are removed, so
+only what you define drops. `PreventOtherDrops: true` does the same for mobs that have no `Drops:`.
 
 `/bettermob reload` reloads the tables. Tables referencing each other in a loop stop after 5 levels.
