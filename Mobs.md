@@ -62,6 +62,9 @@ Unknown fields (for example `Faction`, `Equipment`) are ignored.
 | `Interactable` | true | `false` = right clicks and equipment swaps are cancelled |
 | `Marker` | false | Armor stands only: no hitbox |
 | `ItemHead` | - | ID of a registered [item](Items) worn on the head |
+| `FollowRange` | vanilla | How far the mob notices targets |
+| `Scale` | vanilla | Body size, `0.5` = half size |
+| `PreventItemPickup` | false | The mob doesn't pick up items from the ground |
 
 ## AI goals
 
@@ -89,6 +92,18 @@ MythicMobs names that differ from Paper's are translated:
 | `players` / `nearestplayer` | `nearest_attackable` |
 | `lookatplayers` | `look_at_player` |
 | `fleeplayers` | `avoid_entity` |
+
+Entries may start with a **priority number** (lower = more important), as MythicMobs packs write them:
+`1 monsters`, `2 attacker`. Without a number the entries get 0, 1, 2 ... in order.
+
+Two goals don't exist in Vanilla, BetterMob provides them itself:
+
+| Goal | Behaviour |
+|---|---|
+| `lookAtTarget{r=15}` | Faces the target while it is within `r` blocks |
+| `monsters` | Targets the nearest hostile monster. Mobs managed by BetterMob count as friends (there are no factions), so two of your own mobs never fight each other |
+
+`rangedAttack` is `ranged_bow_attack` (or the crossbow one), `player` is `nearest_attackable`.
 
 A mob that should fight back needs both a melee goal and a target goal after `clear`:
 

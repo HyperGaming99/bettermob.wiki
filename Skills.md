@@ -52,7 +52,7 @@ Written as `~onTrigger` at the end of a mob or item line.
 
 | Mechanic | Parameters | What it does |
 |---|---|---|
-| `skill` | `s` (also `skill`, `skills`) | Run another skill |
+| `skill` | `s` (also `skill`, `skills`) | Run another skill, or inline lines: `skill{s=[ - sound{...} - delay 5 ]}` |
 | `randomskill` | `s` (also `skills`): comma separated list | Run one random skill of the list |
 | `sudoskill` | `s` | Run a skill with the **target** as caster |
 | `sound` | `s` sound key, `p` pitch, `v` volume | Play a sound at the target |
@@ -75,6 +75,10 @@ Written as `~onTrigger` at the end of a mob or item line.
 | `spin` | `duration` ticks, `velocity` degrees per tick | Spin the target |
 | `effect:particles` (`e:p`) | `p`, `amount`, `hS`, `vS`, `speed` | Spawn particles |
 | `effect:particlering` | `particle`, `radius`, `points`, `amount`, `hS`, `vS` | Ring of particles |
+| `equip` | `item=<item>:<slot>` | Put a registered item or material into a slot: `HAND` (default), `OFFHAND`, `HEAD`, `CHEST`, `LEGS`, `FEET`. The slot's drop chance is set to 0 |
+| `addtag` / `removetag` | `t` | Mark the target, check it with `hastag` |
+| `onDamaged`, `aura` | `auraName`, `time` | Remember a named aura on the target for `time` ticks (forever without it). Only `hasaura` sees it, see below |
+| `bodyrotation` | - | Accepted and ignored, so packs that use it don't spam the console |
 | `cancelevent` | - | Cancel the event that triggered the skill. For `~onAttack`/`~onDamaged` that is the damage event, so the vanilla hit is suppressed |
 | `cancelskill` | - | Stop the rest of the skill |
 
@@ -102,6 +106,9 @@ A line of its own, `delay 20`, pauses the rest of the skill for 20 ticks.
 |---|---|
 | `offgcd` | The global cooldown set with `gcd` has run out |
 | `onground` | The caster stands on the ground |
+| `chance{chance=0.75}` | A random roll succeeds (0 to 1) |
+| `hastag{t=pet}` | The caster has the tag set by `addtag` |
+| `hasaura{n=spawn}` | The aura of that name is active on the caster |
 | `onblock{b=GRASS_BLOCK}` | The block under the caster is one of these |
 | `blocktype{type=OAK_LOG,SPRUCE_LOG}` | The obstructing block is one of these (used in `TargetConditions`) |
 
@@ -113,6 +120,7 @@ Conditions BetterMob doesn't know (variables, factions, ...) are logged and trea
 
 ## Not supported
 
-Variables, factions, several MythicMobs mechanics (`stun`, `freeze`, auras, projectiles,
-totems, ...) and inline skills (`s=[ - mechanic ... ]`). They produce a warning like
+Variables, factions, and several MythicMobs mechanics: `stun`, `freeze`, `shoot` (custom projectiles),
+`totem`, `setNoDamageTicks`, the `~onShoot` trigger and the `skillOnCooldown` condition. An aura only
+records its name, the `cE` and `oS=[...]` effects of `onDamaged{...}` are not run. They produce a warning like
 `Skill-Mechanic 'stun' wird nicht unterstuetzt` and are skipped.
