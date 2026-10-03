@@ -17,7 +17,7 @@ Everything public is in `eu.northsoft.bettermob.api`.
 <dependency>
     <groupId>com.github.HyperGaming99</groupId>
     <artifactId>bettermob</artifactId>
-    <version>v1.1.1</version> <!-- a release tag -->
+    <version>v1.1.5</version> <!-- a release tag -->
     <scope>provided</scope>
 </dependency>
 ```
@@ -33,7 +33,7 @@ Everything public is in `eu.northsoft.bettermob.api`.
 <dependency>
     <groupId>eu.northsoft</groupId>
     <artifactId>bettermob</artifactId>
-    <version>1.1.1</version>
+    <version>1.1.5</version>
     <scope>provided</scope>
 </dependency>
 ```
@@ -51,7 +51,7 @@ api.getMobInfo(entity);                          // Optional<MobInfo>
 api.getSkillIds();                               // all skill IDs
 api.runSkill("wumpus_wave", player);             // any LivingEntity as caster
 api.runSkill("wumpus_wave", caster, trigger);    // with a trigger (target of @trigger)
-api.reload();                                    // same as /bettermob reload
+api.reload();                                    // same as /bettermob reload, living mobs included
 ```
 
 `MobInfo` is a record: `id`, `type`, `displayName`, `modelId`, `health`, `damage`.
@@ -83,3 +83,20 @@ Skills:
 - The `MechanicContext` gives you `caster`, `trigger`, the cancellable `event`, the resolved
   `target` entity and `location`, and the line's `params` (keys are lower case).
 - An exception thrown by your mechanic is caught and logged, it doesn't stop the skill.
+
+## Example plugin
+
+[`examples/api-example`](https://github.com/HyperGaming99/bettermob/tree/dev/examples/api-example) is a small plugin built on this API: it registers a `heal{amount=4}` mechanic, listens to `BetterMobSpawnEvent` and `BetterMobDeathEvent` and has a `/apiexample <mob>` command that spawns a mob.
+
+```bash
+mvn -f examples/api-example/pom.xml package
+```
+
+This resolves `com.github.HyperGaming99:bettermob:v1.1.5` from JitPack. To compile it against your own checkout instead:
+
+```bash
+mvn install -DskipTests
+mvn -f examples/api-example/pom.xml -Plocal -Dbettermob.version=<version in pom.xml> package
+```
+
+The workflow builds it that way on every push and pull request, so it keeps compiling with the API.
