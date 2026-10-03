@@ -18,16 +18,18 @@
 
 ```
 plugins/BetterMob/
-├── config.yml        # DisabledPacks, Language, Debug, factions
+├── config.yml        # DisabledPacks, Language, Debug, Stats, factions
 ├── lang/             # message files (en.yml, de.yml, your own)
 ├── mobs/             # mob files
 ├── skills/           # skill files
 ├── items/            # item files
+├── droptables/       # drop tables
 └── packs/
     └── some_pack/
         ├── mobs/
         ├── skills/
-        └── items/
+        ├── items/
+        └── droptables/
 ```
 
 - Files can be nested in any depth of sub-folders.
