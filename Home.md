@@ -17,6 +17,7 @@ unsupported is logged as a warning and skipped, it never breaks the rest of a sk
 | [Items](Items) | Custom items, `~onUse` skills, `/bettermob give` |
 | [Packs](Packs) | Content packs, importing MythicMobs packs |
 | [Developer API](Developer-API) | Events, custom mechanics, Maven dependency |
+| [Development](Development) | Building, tests, code layout, how to add a mechanic |
 | [Troubleshooting](Troubleshooting) | "I only see a pig", warnings in the console, and more |
 
 ## Features
@@ -27,6 +28,10 @@ unsupported is logged as a warning and skipped, it never breaks the rest of a sk
 - Custom items with model data and right-click skills
 - Armor-stand style display mobs (invisible, floating, item on the head)
 - Content packs with a one-line disable switch
+- Factions, auras, totems, projectiles and more MythicMobs skill mechanics
+- Message files in English and German, add your own
+- PlaceholderAPI placeholders, debug output, per-command permissions
+- `/bettermob reload` updates living mobs, `/bettermob killall` cleans up
 - Developer API for your own plugins, Folia supported
 
 Source code and releases: https://github.com/HyperGaming99/bettermob

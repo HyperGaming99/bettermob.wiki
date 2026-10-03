@@ -1,6 +1,19 @@
 # Commands
 
-Alias: `/bmob`. Permission for every command: `bettermob.admin` (default: op).
+Alias: `/bmob`. Every subcommand has its own permission node, all default to op:
+
+| Permission | Allows |
+|---|---|
+| `bettermob.admin` | Everything below (it is the parent of all the others) |
+| `bettermob.spawn` | `/bettermob spawn` |
+| `bettermob.list` | `/bettermob list` and `/bettermob packs` |
+| `bettermob.reload` | `/bettermob reload` |
+| `bettermob.skill` | `/bettermob skill` |
+| `bettermob.give` | `/bettermob give` |
+| `bettermob.killall` | `/bettermob killall` |
+| `bettermob.debug` | `/bettermob debug` |
+
+Without a node the subcommand is refused and left out of the help and out of tab completion. `bettermob.faction.<name>` is unrelated to commands, see [Mobs](Mobs#player-factions).
 
 | Command | Description |
 |---|---|
@@ -10,13 +23,26 @@ Alias: `/bmob`. Permission for every command: `bettermob.admin` (default: op).
 | `/bettermob list` | List all registered mob IDs |
 | `/bettermob packs` | List packs in `packs/` and whether they are enabled |
 | `/bettermob debug [off\|info\|verbose\|filter <id>\|filter clear\|chat]` | Show or change the debug output. Permission `bettermob.debug` (included in `bettermob.admin`) |
-| `/bettermob reload` | Reload config, mobs, skills, items and packs |
+| `/bettermob killall [mob\|*] [world]` | Remove all living BetterMob mobs, or only one type and/or one world, and report how many |
+| `/bettermob reload` | Reload config, language files, mobs, skills, items and packs |
 
 All IDs tab-complete. `/bettermob skill` is the quickest way to test a skill without
 reproducing the trigger that normally fires it.
 
-`reload` re-reads the files. Mobs that are already spawned keep the definition they were
-spawned with until they are respawned (or their chunk is loaded again).
+## Reload
+
+`/bettermob reload` also updates mobs that are already alive. Each one is bound to the new definition of the same id:
+
+- name, health cap, attack, speed and the options are applied again
+- its timers are restarted (the old ones are cancelled, so nothing runs twice), its auras and global cooldown are cleared
+- the model is attached again and the `~onLoad` skills run again
+- AI goals are applied again only when `AIGoalSelectors` or `AITargetSelectors` changed and the new list starts with `clear`; goals an earlier `clear` removed cannot come back until the mob is respawned
+- a mob whose definition was removed keeps the old one and a warning is logged
+- totem bodies that are already in the world run out on their own
+
+## Killall
+
+`/bettermob killall [mob|*] [world]` removes every loaded living BetterMob mob. `<mob>` limits it to one id (`*` means all) and `<world>` to one world. Mobs in unloaded chunks are not touched. Without a mob id it also removes helper armor stands (the hit bodies of `totem` skills). Those carry the scoreboard tag `bettermob_helper`, and only entities with that tag are ever removed. Leftover helpers are also removed on startup and whenever a chunk loads.
 
 ## Debug output
 

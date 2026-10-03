@@ -18,7 +18,8 @@
 
 ```
 plugins/BetterMob/
-├── config.yml        # DisabledPacks: [...]
+├── config.yml        # DisabledPacks, Language, Debug, factions
+├── lang/             # message files (en.yml, de.yml, your own)
 ├── mobs/             # mob files
 ├── skills/           # skill files
 ├── items/            # item files
@@ -33,6 +34,12 @@ plugins/BetterMob/
 - Folder names inside a pack are matched case-insensitively (`Mobs`, `mobs`).
 - If two mobs, skills or items share an ID, the one loaded first wins and the console
   logs a warning for the other.
+
+## Languages
+
+Console and command messages live in `plugins/BetterMob/lang/<code>.yml`. `en` and `de` are written there on first start. Pick one with `Language:` in `config.yml` (default `en`) and apply it with `/bettermob reload`.
+
+To add a language, copy `lang/en.yml` to `lang/<code>.yml`, translate the values and set `Language: <code>`. Keys you leave out fall back to the bundled English text. Values use `&` colour codes and placeholders such as `{mob}`, `{skill}`, `{folder}` or `{error}`; keep the placeholders of the English original. Debug output (`/bettermob debug`) stays English.
 
 ## Your first mob
 

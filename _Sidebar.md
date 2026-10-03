@@ -9,4 +9,5 @@
 - [Items](Items)
 - [Packs](Packs)
 - [Developer API](Developer-API)
+- [Development](Development)
 - [Troubleshooting](Troubleshooting)
