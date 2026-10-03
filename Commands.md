@@ -11,7 +11,7 @@ Alias: `/bmob`. Every subcommand has its own permission node, all default to op:
 | `bettermob.skill` | `/bettermob skill` |
 | `bettermob.give` | `/bettermob give` |
 | `bettermob.killall` | `/bettermob killall` |
-| `bettermob.debug` | `/bettermob debug` |
+| `bettermob.debug` | `/bettermob debug` and `/bettermob stats` |
 
 Without a node the subcommand is refused and left out of the help and out of tab completion. `bettermob.faction.<name>` is unrelated to commands, see [Mobs](Mobs#player-factions).
 
@@ -23,6 +23,7 @@ Without a node the subcommand is refused and left out of the help and out of tab
 | `/bettermob list` | List all registered mob IDs |
 | `/bettermob packs` | List packs in `packs/` and whether they are enabled |
 | `/bettermob debug [off\|info\|verbose\|filter <id>\|filter clear\|chat]` | Show or change the debug output. Permission `bettermob.debug` (included in `bettermob.admin`) |
+| `/bettermob stats [on\|off\|reset]` | Show living mobs per type, running timers, loaded skills and packs; `on`/`off` switch the skill timing, `reset` clears it. Permission `bettermob.debug` |
 | `/bettermob killall [mob\|*] [world]` | Remove all living BetterMob mobs, or only one type and/or one world, and report how many |
 | `/bettermob reload` | Reload config, language files, mobs, skills, items and packs |
 
@@ -43,6 +44,16 @@ reproducing the trigger that normally fires it.
 ## Killall
 
 `/bettermob killall [mob|*] [world]` removes every loaded living BetterMob mob. `<mob>` limits it to one id (`*` means all) and `<world>` to one world. Mobs in unloaded chunks are not touched. Without a mob id it also removes helper armor stands (the hit bodies of `totem` skills). Those carry the scoreboard tag `bettermob_helper`, and only entities with that tag are ever removed. Leftover helpers are also removed on startup and whenever a chunk loads.
+
+## Stats
+
+`/bettermob stats` shows the living BetterMob mobs per type, the running mob timers and the loaded skills and packs. With `Stats: on` in `config.yml` (or `/bettermob stats on`) it also measures every skill run and lists the 10 skills with the most total time (calls, average, maximum), plus the delayed steps that are still waiting.
+
+- A run is measured up to its first `delay` and includes the skills it starts in the same tick.
+- `StatsWarnMillis` (default 50, `0` turns it off) logs a console warning when a single run takes longer.
+- While stats are off nothing is measured or counted.
+- Delayed steps whose mob disappears before they run are not subtracted, so `reset` now and then.
+- `reload` re-reads `Stats` and `StatsWarnMillis` from the config.
 
 ## Debug output
 
