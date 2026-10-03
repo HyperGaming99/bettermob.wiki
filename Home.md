@@ -10,7 +10,7 @@ unsupported is logged as a warning and skipped, it never breaks the rest of a sk
 | Page | What's in it |
 |---|---|
 | [Installation](Installation) | Requirements, installing, folder layout, first mob |
-| [Commands](Commands) | All `/bettermob` commands and the permission |
+| [Commands](Commands) | All `/bettermob` commands and their permissions |
 | [Mobs](Mobs) | The mob file format and every option |
 | [Skills](Skills) | Triggers, mechanics, conditions and targeters |
 | [Drop tables](Drop-Tables) | What mobs drop, `Drops:` and `droptables/` |
@@ -31,6 +31,7 @@ unsupported is logged as a warning and skipped, it never breaks the rest of a sk
 - Factions, auras, totems, projectiles and more MythicMobs skill mechanics
 - Message files in English and German, add your own
 - PlaceholderAPI placeholders, debug output, per-command permissions
+- Boss bars with live health, `/bettermob stats` with optional skill timing
 - `/bettermob reload` updates living mobs, `/bettermob killall` cleans up
 - Developer API for your own plugins, Folia supported
 
