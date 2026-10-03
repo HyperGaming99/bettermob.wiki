@@ -38,6 +38,7 @@ automatically, so a MythicMobs-style `my_mob:` block pasted into its own file wo
 | `AITargetSelectors` | - | Targeting goals, see below |
 | `Options` | - | See the table below |
 | `Modules.ThreatTable` | false | Re-target whoever dealt the most damage, every second |
+| `Modules.BossBar` | - | A boss bar with the mob's health for nearby players, see [Boss bar](#boss-bar). `BossBar: true` uses the defaults |
 | `DamageModifiers` | - | List like `- FIRE 1.2`, multiplies damage of that cause |
 | `Skills` | - | Skill lines with triggers, see [Skills](Skills) |
 | `Drops` | - | Drop table names and/or drop lines, see [Drop tables](Drop-Tables) |
@@ -66,6 +67,29 @@ Unknown fields (for example `Equipment`) are ignored.
 | `FollowRange` | vanilla | How far the mob notices targets |
 | `Scale` | vanilla | Body size, `0.5` = half size |
 | `PreventItemPickup` | false | The mob doesn't pick up items from the ground |
+
+## Boss bar
+
+```yaml
+Modules:
+  BossBar:
+    Title: '&c<mob.name> &7<mob.hp>/<mob.maxhp>'
+    Range: 64
+    Color: RED
+    Style: SOLID
+```
+
+The bar is shown to every player within `Range` blocks of the mob (same world) and updates twice a second.
+
+| Option | Default | Description |
+|---|---|---|
+| `Title` | `<mob.name>` | Text of the bar. `&` colour codes, `<mob.name>` (the `Display`), `<mob.id>`, `<mob.hp>` and `<mob.maxhp>` (rounded up) and PlaceholderAPI placeholders without a player |
+| `Range` | 64 | Blocks around the mob in which players see the bar |
+| `Color` | `RED` | `PINK`, `BLUE`, `RED`, `GREEN`, `YELLOW`, `PURPLE` or `WHITE` |
+| `Style` | `SOLID` | `SOLID`, `SEGMENTED_6`, `SEGMENTED_10`, `SEGMENTED_12` or `SEGMENTED_20` |
+| `CreateFog`, `DarkenSky`, `PlayMusic` | false | Boss bar effects of the client |
+
+The bar is removed when the mob dies, despawns or its chunk unloads, rebuilt from the new definition on `/bettermob reload` and removed when the plugin is disabled. An unknown `Color` or `Style` logs a warning and uses the default.
 
 ## AI goals
 
