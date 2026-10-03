@@ -8,9 +8,9 @@
 2. **Is the ID the same?** The ID in `model{mid=...}` (or `Model:`) must match the BetterModel
    model exactly.
 3. **Read the console right after spawning.**
-   - `BetterModel-Modell '<id>' existiert nicht` - the model isn't registered.
-   - `BetterModel ist beim Spawn ... nicht aktiv` - BetterModel isn't enabled.
-   - `BetterModel '<id>' konnte nicht angehaengt werden: ...` - the message tells you why.
+   - `BetterModel model '<id>' does not exist.` - the model isn't registered.
+   - `BetterModel is not active while spawning '<id>' - no model attached.` - BetterModel isn't enabled.
+   - `BetterModel '<id>' could not be attached: ...` - the message tells you why.
 4. **Using ModelEngine?** Use `modelengine{mid=...}`, not `model{...}`. The two plugins
    have separate model lists.
 
@@ -20,17 +20,17 @@ A mob without `Type` defaults to `ZOMBIE`. This usually means the file has an ex
 indentation or the `Type:` line is missing. Check that `Type:` is at the root of the file
 (or directly under the mob's ID in a multi-mob file).
 
-## `Skill-Mechanic 'xyz' wird nicht unterstuetzt`
+## `Skill mechanic 'xyz' is not supported.`
 
 BetterMob doesn't implement that mechanic, the line is skipped. See [Skills](Skills) for what
 exists. The rest of the skill still runs.
 
-## `Skill-Condition 'xyz' wird nicht unterstuetzt - wird ignoriert`
+## `Skill condition 'xyz' is not supported - ignored.`
 
 The condition is unknown and counts as **true**. A skill that depends on it will run
 more often than it should.
 
-## `Mob '<id>' aus ... ueberschreibt eine bereits geladene Definition`
+## `Mob '<id>' from ... overrides an already loaded definition - ignored.`
 
 Two files define the same ID. The first one loaded wins, the other is ignored. Rename one or
 disable a pack in `config.yml`. The same applies to skills and items.
@@ -38,7 +38,7 @@ disable a pack in `config.yml`. The same applies to skills and items.
 ## Some mobs or skills from a pack are missing
 
 - Run `/bettermob packs` to see if the pack is enabled.
-- Check the console for `konnte nicht geparst werden` lines. They name the skill and the line.
+- Check the console for `could not be parsed` lines. They name the skill and the line.
 - Sub-folders and `Mobs`/`mobs` casing don't matter, but a file must end in `.yml`.
 
 ## A mob never goes away (preview, display, effect)
@@ -54,6 +54,10 @@ The plugin isn't enabled. Check `/plugins` and the console at startup for an err
 ## A skill does nothing and the console is quiet
 
 Turn on debug with `/bettermob debug verbose` (and `/bettermob debug filter <mob id>`), trigger the skill again and read why it stopped. See [Commands](Commands#debug-output).
+
+## The console messages are in German
+
+The message language comes from `Language:` in `config.yml` (`en` by default). If you see German lines, the setting is `de` or a custom file is selected, see [Installation](Installation#languages). The texts quoted on this page are the English ones.
 
 ## Still stuck?
 
