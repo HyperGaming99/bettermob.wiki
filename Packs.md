@@ -39,8 +39,22 @@ What to expect:
 - Things the pack gets from other plugins (for example a command like `/nstc givecard`)
   need those plugins on the server.
 
+## Checking a pack
+
+`/bettermob validate [pack]` reads every mob, skill and item file of the pack (or of all packs and the main folder) and reports what BetterMob cannot run, without spawning anything:
+
+- lines that cannot be parsed
+- unknown mechanics, targeters and conditions
+- targeter conditions that are not supported (inside `Conditions=[ ... ]`)
+- `skill`, `randomskill` and `sudoskill` lines that point to a skill that is not defined
+
+It also looks into inline skills (`skill{s=[ ... ]}`, `totem{os=[ ... ]}`, `oh=[ ... ]` and so on). The result shows how many lines were checked, then per pack the problems with the file name and the line (the first 20 per pack). Mechanics that other plugins register are only known once those plugins are enabled, so run the command after the server has started. AI goals are not checked, they depend on the mob type.
+
+Permission: `bettermob.reload`.
+
 ## Tips
 
+- Run `/bettermob validate <pack>` first to see what is unsupported.
 - Check a pack's skills one by one with `/bettermob skill <id>`.
 - If a model doesn't show, first test it directly with `/bettermodel spawn <model id>`.
   See [Troubleshooting](Troubleshooting).

@@ -7,7 +7,7 @@ Alias: `/bmob`. Every subcommand has its own permission node, all default to op:
 | `bettermob.admin` | Everything below (it is the parent of all the others) |
 | `bettermob.spawn` | `/bettermob spawn` |
 | `bettermob.list` | `/bettermob list` and `/bettermob packs` |
-| `bettermob.reload` | `/bettermob reload` |
+| `bettermob.reload` | `/bettermob reload` and `/bettermob validate` |
 | `bettermob.skill` | `/bettermob skill` |
 | `bettermob.give` | `/bettermob give` |
 | `bettermob.killall` | `/bettermob killall` |
@@ -25,6 +25,7 @@ Without a node the subcommand is refused and left out of the help and out of tab
 | `/bettermob debug [off\|info\|verbose\|filter <id>\|filter clear\|chat]` | Show or change the debug output. Permission `bettermob.debug` (included in `bettermob.admin`) |
 | `/bettermob stats [on\|off\|reset]` | Show living mobs per type, running timers, loaded skills and packs; `on`/`off` switch the skill timing, `reset` clears it. Permission `bettermob.debug` |
 | `/bettermob killall [mob\|*] [world]` | Remove all living BetterMob mobs, or only one type and/or one world, and report how many |
+| `/bettermob validate [pack]` | Check packs for unsupported lines without spawning anything, see [Packs](Packs#checking-a-pack) |
 | `/bettermob reload` | Reload config, language files, mobs, skills, items and packs |
 
 All IDs tab-complete. `/bettermob skill` is the quickest way to test a skill without
