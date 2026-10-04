@@ -23,6 +23,10 @@ JUnit 5 tests cover the line parsers (skill steps, conditions, mob triggers, dro
 - Dev builds and releases list every commit since the last release in their notes.
 - Every change is its own commit.
 
+## Editing the wiki
+
+The wiki pages live in the repository under `wiki/`. Change them in a pull request like code: when it lands on `dev`, the workflow `wiki-sync.yml` publishes `wiki/` to the GitHub wiki (files that are not in `wiki/` are removed from the wiki). Never edit the wiki on GitHub directly, the next sync would overwrite it. A pull request that changes behaviour updates `wiki/` in the same pull request.
+
 ## Code layout
 
 Everything lives under `eu.northsoft.bettermob`:
