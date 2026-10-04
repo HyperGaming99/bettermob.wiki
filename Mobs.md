@@ -41,9 +41,10 @@ automatically, so a MythicMobs-style `my_mob:` block pasted into its own file wo
 | `Modules.BossBar` | - | A boss bar with the mob's health for nearby players, see [Boss bar](#boss-bar). `BossBar: true` uses the defaults |
 | `DamageModifiers` | - | List like `- FIRE 1.2`, multiplies damage of that cause |
 | `Skills` | - | Skill lines with triggers, see [Skills](Skills) |
+| `Equipment` | - | List of `<item>:<slot>` lines, for example `- BOW:HAND` and `- my_helmet:HEAD`. The item is a registered [item](Items) id or a vanilla material, the slot is `HAND` (default), `OFFHAND`, `HEAD`, `CHEST`, `LEGS` or `FEET`. Applied on spawn and on `reload`; dropping chance is 0. Unknown items and slots are logged with the mob id |
 | `Drops` | - | Drop table names and/or drop lines, see [Drop tables](Drop-Tables) |
 
-Unknown fields (for example `Equipment`) are ignored.
+Unknown fields are ignored.
 
 ## Options
 
