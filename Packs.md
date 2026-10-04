@@ -43,7 +43,7 @@ What to expect:
 
 `/bettermob validate [pack]` reads every mob, skill and item file of the pack (or of all packs and the main folder) and reports what BetterMob cannot run, without spawning anything:
 
-- lines that cannot be parsed
+- lines that cannot be parsed, including malformed lines in `droptables/` files and in a mob's `Drops:` list
 - unknown mechanics, targeters and conditions
 - targeter conditions that are not supported (inside `Conditions=[ ... ]`)
 - `skill`, `randomskill` and `sudoskill` lines that point to a skill that is not defined
