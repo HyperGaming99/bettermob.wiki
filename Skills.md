@@ -131,6 +131,11 @@ All multi-target targeters (`@EntitiesNearOrigin`, `@EntitiesInRadius`, `@Player
 |---|---|
 | `offgcd` | The global cooldown set with `gcd` has run out |
 | `onground` | The caster stands on the ground |
+| `health{h=<50%}` | The caster's health matches: a number, a comparison (`>10`, `<=5`), a range (`20-40`), each optionally with `%` for a share of max health |
+| `lineofsight` (`los`) | The caster can see the trigger/target (or its own target) |
+| `world{w=world,world_nether}` | The caster is in one of these worlds |
+| `biome{b=DESERT,PLAINS}` | The caster stands in one of these biomes (names without `minecraft:` are fine) |
+| `time{t=day}` | `day` or `night` of the caster's world; also a tick or range, e.g. `time{t=0-6000}` |
 | `chance{chance=0.75}` | A random roll succeeds (0 to 1) |
 | `hastag{t=pet}` | The caster has the tag set by `addtag` |
 | `faction{faction=Elite,Other}` | The caster (or, inside `@EntitiesNearOrigin`/`@EntitiesInRadius` conditions, each candidate) belongs to one of these factions. Set with `Faction:` in the mob file |
