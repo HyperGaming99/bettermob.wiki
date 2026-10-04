@@ -82,6 +82,12 @@ Written as `~onTrigger` at the end of a mob or item line.
 | `bodyrotation` | `headUneven`, `bodyUneven`, `minHead`, `maxHead`, `minBody`, `maxBody`, `stable`, `duration`, `delay` | Set how far the model's head and body may turn apart (BetterModel only; ModelEngine models ignore it) |
 | `message` | `m` | Send a message to the target player. `&` colors, `<caster.name>`, `<target.name>` and PlaceholderAPI placeholders work |
 | `ignite` | `t` | Set the target on fire for `t` ticks |
+| `heal` | `a` | Heal the target by `a` health, capped at its max health |
+| `teleport` | - | Move the caster to the targeted location or entity (for example `@Target`, `@Location{...}`, `@Forward{...}`); the caster keeps its facing |
+| `explosion` | `yield`, `bd`, `fire` | Explosion at the target. `yield` is the power (default 2), `bd=true` breaks blocks, `fire=true` sets fires. Off by default |
+| `lightning` | `damage` | Lightning at the target; only the visual effect unless `damage=true` |
+| `setspeed` | `s` | Set the target's movement speed attribute (zombie default is about 0.23) |
+| `setai` | `ai` | `ai=false` switches the target mob's AI off, `ai=true` back on |
 | `stun` | `d`, `ai`, `g`, `f`, `state` | Stun the target mob for `d` ticks: `ai` (default true) turns its AI off, `g=true` also turns gravity off, `f=true` holds it still (velocity 0 every tick), `state=<animation>` plays that BetterModel animation once (same as the `state` mechanic) |
 | `velocity` | `m`, `x`, `y`, `z`, `repeat`, `repeatInterval` | Change the target's velocity. `m` is `SET` (default), `ADD`, `MULTIPLY` or `DIVIDE`; `repeat` applies it that many more times, every `repeatInterval` ticks |
 | `freeze` | `ticks` | Freeze the target (powder-snow overlay) for `ticks` ticks, default 140 |
