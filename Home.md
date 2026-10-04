@@ -12,6 +12,7 @@ unsupported is logged as a warning and skipped, it never breaks the rest of a sk
 | [Installation](Installation) | Requirements, installing, folder layout, first mob |
 | [Commands](Commands) | All `/bettermob` commands and their permissions |
 | [Mobs](Mobs) | The mob file format and every option |
+| [Spawners](Spawners) | Spawners and natural spawn rules |
 | [Skills](Skills) | Triggers, mechanics, conditions and targeters |
 | [Drop tables](Drop-Tables) | What mobs drop, `Drops:` and `droptables/` |
 | [Items](Items) | Custom items, `~onUse` skills, `/bettermob give` |

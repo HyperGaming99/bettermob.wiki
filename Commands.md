@@ -11,6 +11,7 @@ Alias: `/bmob`. Every subcommand has its own permission node, all default to op:
 | `bettermob.skill` | `/bettermob skill` |
 | `bettermob.give` | `/bettermob give` |
 | `bettermob.killall` | `/bettermob killall` |
+| `bettermob.spawner` | `/bettermob spawner` |
 | `bettermob.debug` | `/bettermob debug` and `/bettermob stats` |
 
 Without a node the subcommand is refused and left out of the help and out of tab completion. `bettermob.faction.<name>` is unrelated to commands, see [Mobs](Mobs#player-factions).
@@ -25,6 +26,7 @@ Without a node the subcommand is refused and left out of the help and out of tab
 | `/bettermob debug [off\|info\|verbose\|filter <id>\|filter clear\|chat]` | Show or change the debug output. Permission `bettermob.debug` (included in `bettermob.admin`) |
 | `/bettermob stats [on\|off\|reset]` | Show living mobs per type, running timers, loaded skills and packs; `on`/`off` switch the skill timing, `reset` clears it. Permission `bettermob.debug` |
 | `/bettermob killall [mob\|*] [world]` | Remove all living BetterMob mobs, or only one type and/or one world, and report how many |
+| `/bettermob spawner create <id> <mob> [radius] [interval] [max]` | Create a spawner at your position; `remove <id>` and `list` manage them, see [Spawners](Spawners) |
 | `/bettermob validate [pack]` | Check packs for unsupported lines without spawning anything, see [Packs](Packs#checking-a-pack) |
 | `/bettermob reload` | Reload config, language files, mobs, skills, items and packs |
 

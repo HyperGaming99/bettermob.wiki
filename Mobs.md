@@ -42,6 +42,7 @@ automatically, so a MythicMobs-style `my_mob:` block pasted into its own file wo
 | `DamageModifiers` | - | List like `- FIRE 1.2`, multiplies damage of that cause |
 | `Skills` | - | Skill lines with triggers, see [Skills](Skills) |
 | `Equipment` | - | List of `<item>:<slot>` lines, for example `- BOW:HAND` and `- my_helmet:HEAD`. The item is a registered [item](Items) id or a vanilla material, the slot is `HAND` (default), `OFFHAND`, `HEAD`, `CHEST`, `LEGS` or `FEET`. Applied on spawn and on `reload`; dropping chance is 0. Unknown items and slots are logged with the mob id |
+| `Spawn` | - | Turns the mob into a natural spawn, see [Natural spawns](#natural-spawns) |
 | `Drops` | - | Drop table names and/or drop lines, see [Drop tables](Drop-Tables) |
 
 Unknown fields are ignored.
@@ -176,6 +177,27 @@ my_display:
 ```
 
 Triggers work for every living entity, armor stands included.
+
+## Natural spawns
+
+A `Spawn` block makes the mob replace vanilla spawns:
+
+```yaml
+Type: SKELETON
+Spawn:
+  Worlds: [world]           # optional, empty = every world
+  Biomes: [desert, plains]  # optional, empty = every biome
+  Time: night               # day | night | any (default)
+  Chance: 0.3               # 0-1, rolled per natural spawn, default 1
+```
+
+Whenever the server spawns a vanilla mob of the same `Type` **naturally** (not from spawners, eggs or commands) and the world, biome, time of day and `Chance` all fit, that spawn is replaced by this mob. `Worlds` and `Biomes` take lists (biome ids with or without `minecraft:`).
+
+- Without a `Spawn` block nothing is replaced.
+- If several mobs match, the first one that passes its chance wins.
+- A `Worlds` or `Biomes` that is not a list, a `Chance` that is not a number or an unknown `Time` logs a warning and the whole `Spawn` block is ignored, so a typo never widens the spawn.
+
+For spawns you place yourself see [Spawners](Spawners).
 
 ## Player factions
 

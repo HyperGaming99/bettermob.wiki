@@ -5,6 +5,7 @@
 - [Commands](Commands)
 - [Mobs](Mobs)
 - [Skills](Skills)
+- [Spawners](Spawners)
 - [Drop tables](Drop-Tables)
 - [Items](Items)
 - [Packs](Packs)
